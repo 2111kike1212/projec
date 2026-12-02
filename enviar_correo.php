@@ -2,11 +2,11 @@
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
-$host = getenv('MYSQLHOST') ?: getenv('DB_HOST') ?: ($_ENV['DB_HOST'] ?? 'gondola.proxy.rlwy.net');
-$user = getenv('MYSQLUSER') ?: getenv('DB_USER') ?: ($_ENV['DB_USER'] ?? 'root');
-$pass = getenv('MYSQLPASSWORD') ?: getenv('DB_PASS') ?: ($_ENV['DB_PASS'] ?? 'CfnqFJthAzWFYgNgDDmrmNMWyjClhaHv');
-$db   = getenv('MYSQLDATABASE') ?: getenv('DB_NAME') ?: ($_ENV['DB_NAME'] ?? 'railway');
-$port = (int)(getenv('MYSQLPORT') ?: getenv('DB_PORT') ?: ($_ENV['DB_PORT'] ?? 55448));
+$host = getenv('MYSQLHOST') ?: getenv('DB_HOST') ?: ($_ENV['DB_HOST'] ?? '');
+$user = getenv('MYSQLUSER') ?: getenv('DB_USER') ?: ($_ENV['DB_USER'] ?? '');
+$pass = getenv('MYSQLPASSWORD') ?: getenv('DB_PASS') ?: ($_ENV['DB_PASS'] ?? '');
+$db   = getenv('MYSQLDATABASE') ?: getenv('DB_NAME') ?: ($_ENV['DB_NAME'] ?? '');
+$port = (int)(getenv('MYSQLPORT') ?: getenv('DB_PORT') ?: ($_ENV['DB_PORT'] ?? 3306));
 
 $conn = new mysqli($host, $user, $pass, $db, $port);
 
@@ -15,7 +15,7 @@ if ($conn->connect_error) {
 }
 
 $brevoApiKey = trim(getenv('BREVO_API_KEY') ?: ($_ENV['BREVO_API_KEY'] ?? ''));
-$fromRaw     = trim(getenv('MAIL_FROM') ?: ($_ENV['MAIL_FROM'] ?? 'DataSync Pro <enriquedejesusxd@gmail.com>'));
+$fromRaw     = trim(getenv('MAIL_FROM') ?: ($_ENV['MAIL_FROM'] ?? ''));
 
 if ($brevoApiKey === '') {
     die("Error: Configura BREVO_API_KEY en las variables de entorno de Render.");
